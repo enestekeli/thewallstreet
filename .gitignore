@@ -1,0 +1,14 @@
+*.pyc
+__pycache__/
+.env
+*.log
+*.rar
+.vscode/
+.idea/
+google_credentials.json
+Btc_AutoTrader*.json
+*.swp
+*.swo
+.DS_Store
+venv/
+env/

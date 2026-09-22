@@ -1,0 +1,54 @@
+orchestrator:
+  schedule_interval_minutes: 10
+  
+trading:
+  symbol: BTC-USDT-SWAP
+  position_size_usdt: 5
+  trade_mode: isolated
+  
+indicators:
+  rsi:
+    period: 14
+    oversold: 30
+    overbought: 70
+  macd:
+    fast_period: 12
+    slow_period: 26
+    signal_period: 9
+  bollinger:
+    period: 20
+    std_dev: 2
+  atr:
+    period: 14
+    high_threshold: 200
+  momentum:
+    period: 10
+    threshold_percent: 1.5
+    
+decision:
+  min_score_threshold: 8
+  require_gpt_consensus: true
+  
+risk_filters:
+  pump_dump:
+    enabled: true
+    threshold_percent: 5
+  wick_filter:
+    enabled: true
+    wick_to_body_ratio: 2
+  whale_spike:
+    enabled: true
+    volume_ratio: 1.3
+  time_filter:
+    enabled: true
+    exclude_weekends: true
+    exclude_hours: [2, 3, 4, 5, 6]  # UTC+3
+
+fear_greed:
+  extreme_fear_threshold: 24
+  fear_threshold: 49
+  greed_threshold: 74
+  
+funding_rate:
+  extreme_long_threshold: 0.001
+  extreme_short_threshold: -0.001
